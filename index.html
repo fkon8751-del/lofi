@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24131d">
+  <meta name="description" content="A lily in bloom, six favorite memories, and a love letter for our anniversary.">
+  <title>For You, Always | Happy Anniversary</title>
+  <script>
+    if (!location.hash || location.hash === "#top") {
+      const root = document.documentElement;
+      root.classList.add("lily-intro-pending");
+      setTimeout(() => root.classList.remove("lily-intro-pending"), 2000);
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="anniversary-soundtrack.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="lily.js" defer></script>
+</head>
+<body id="top">
+  <section id="lily-intro" class="lily-intro" role="dialog" tabindex="-1" aria-modal="true" aria-label="Anniversary opening animation" hidden>
+    <div class="lily-intro-art" role="img" aria-label="A glowing spark grows into a blue stem and unfolds into a pink lily">
+      <canvas id="lily-intro-canvas" aria-hidden="true"></canvas>
+    </div>
+    <button class="intro-start" type="button" hidden><span aria-hidden="true">✿</span> Open our anniversary</button>
+  </section>
+  <div id="anniversary-page" class="anniversary-page">
+    <a class="skip-link" href="#memories">Skip to our story</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top">
+          <span class="brand-flower" aria-hidden="true">✿</span>
+          <span>For You, Always.</span>
+        </a>
+        <nav class="site-nav" aria-label="Anniversary">
+          <a href="#memories">Our story</a>
+          <a href="#collage">Collage</a>
+          <a href="our-photo-flower.html" data-soundtrack-link>3D Flower</a>
+          <a href="#notes">Petal notes</a>
+          <a href="#letter">The letter</a>
+        </nav>
+        <button class="header-play" type="button" data-audio-toggle>
+          <span class="music-glyph" aria-hidden="true">♫</span>
+          <span data-audio-label>Play our song</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="anniversary-title">
+        <figure class="hero-portrait">
+          <img class="hero-image" src="assets/photos/memory-01.webp" width="1500" height="674" alt="Two people smile at each other in front of bright green leaves" fetchpriority="high">
+        </figure>
+        <div class="hero-frame" aria-hidden="true"></div>
+        <div class="hero-inner wrap">
+          <div class="hero-copy">
+            <p class="eyebrow"><span aria-hidden="true">✧</span> A love letter in bloom</p>
+            <h1 id="anniversary-title" tabindex="-1">Happy<br><em>Anniversary.</em></h1>
+            <p class="hero-description">Every version of my life I daydream about has you in it.</p>
+            <div class="hero-actions">
+              <a class="button button-blush" href="#memories">Open our story <span aria-hidden="true">↓</span></a>
+              <button class="button button-outline" id="bloom-button" type="button" hidden><span aria-hidden="true">✿</span> Replay bloom</button>
+            </div>
+            <p id="bloom-message" class="bloom-message" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="memories" class="story wrap" aria-labelledby="story-title">
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow"><span aria-hidden="true">✿</span> Our story</p>
+            <h2 id="story-title">The days I’d <em>keep forever.</em></h2>
+          </div>
+          <p>Some moments seemed small while we were living them. Now they’re the ones I go back to.</p>
+        </div>
+        <div class="memory-feature" id="memory-feature">
+          <button class="memory-photo" type="button" aria-haspopup="dialog" aria-label="Enlarge photo: The way we look at each other" style="--photo-backdrop: url(assets/photos/memory-01.webp)">
+            <img src="assets/photos/memory-01.webp" width="1500" height="674" alt="Two people smile at each other in front of bright green leaves" loading="lazy" decoding="async">
+            <span class="photo-expand" aria-hidden="true">↗</span>
+            <span class="slideshow-progress" aria-hidden="true"></span>
+          </button>
+          <div class="memory-copy">
+            <div class="memory-narration" aria-live="polite">
+              <p class="memory-count eyebrow">Memory 01 / 10</p>
+              <h3 class="memory-title">The way we look at each other</h3>
+              <p class="memory-story">My favorite part of this photo is that neither of us is looking at the camera.</p>
+            </div>
+            <div class="memory-tools">
+              <button class="icon-button" type="button" data-step="-1" aria-label="Previous memory">←</button>
+              <button class="icon-button" type="button" data-step="1" aria-label="Next memory">→</button>
+              <button id="memory-slideshow" class="slideshow-button" type="button" aria-pressed="false">
+                <span class="slideshow-symbol" aria-hidden="true"></span>
+                <span class="slideshow-label">Play slideshow</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="memory-strip" role="group" aria-label="Choose a memory">
+          <button class="memory-thumb" type="button" aria-pressed="true" data-alt="Two people smile at each other in front of bright green leaves" data-title="The way we look at each other" data-story="My favorite part of this photo is that neither of us is looking at the camera." style="--photo-focus: 47% 45%">
+            <img src="assets/photos/memory-01.webp" width="1500" height="674" alt="" loading="lazy" decoding="async">
+            <span>Eyes on you</span>
+          </button>
+          <button class="memory-thumb" type="button" aria-pressed="false" data-alt="A dressed-up couple poses in front of a carved stone building" data-title="Dressed up together" data-story="I like having this one to come back to whenever I want to remember how it feels to stand beside you." style="--photo-focus: 52% 32%">
+            <img src="assets/photos/memory-02.webp" width="1125" height="1500" alt="" loading="lazy" decoding="async">
+            <span>By your side</span>
+          </button>
+          <button class="memory-thumb" type="button" aria-pressed="false" data-alt="A smiling pair poses with green mountain slopes in the background" data-title="A view worth keeping" data-story="I still like the photo of us as much as the view behind us." style="--photo-focus: 50% 61%">
+            <img src="assets/photos/memory-03.webp" width="1125" height="1500" alt="" loading="lazy" decoding="async">
+            <span>Mountain air</span>
+          </button>
+          <button class="memory-thumb" type="button" aria-pressed="false" data-alt="A couple in dark clothes takes a mirror selfie" data-title="One more mirror photo" data-story="This is the kind of picture I keep coming back to. Even a quick photo together becomes a little keepsake." style="--photo-focus: 53% 27%">
+            <img src="assets/photos/memory-04.webp" width="1125" height="1500" alt="" loading="lazy" decoding="async">
+            <span>Us, reflected</span>
+          </button>
+          <button class="memory-thumb" type="button" aria-pressed="false" data-alt="Two people smile together with a sunflower bouquet" data-title="Flowers and smiles" data-story="The sunflower gets your attention first. Your smile is the part I keep coming back to." style="--photo-focus: 51% 34%">
+            <img src="assets/photos/memory-05.webp" width="844" height="1500" alt="" loading="lazy" decoding="async">
+            <span>For you</span>
+          </button>
+          <button class="memory-thumb" type="button" aria-pressed="false" data-alt="Two people smile in bright orange life jackets" data-title="Bright orange, big smiles" data-story="I can’t look at us in those bright orange jackets without smiling. It’s one of my favorites of us." style="--photo-focus: 50% 46%">
+            <img src="assets/photos/memory-06.webp" width="1500" height="674" alt="" loading="lazy" decoding="async">
+            <span>All smiles</span>
+          </button>
+          <button class="memory-thumb" type="button" aria-pressed="false" data-alt="A couple leans close together under warm outdoor lights" data-title="A night with you" data-story="A little bit of light, a little bit of blur. I’m glad we have a picture of this moment." style="--photo-focus: 42% 42%">
+            <img src="assets/photos/memory-07.webp" width="1500" height="672" alt="" loading="lazy" decoding="async">
+            <span>Close to you</span>
+          </button>
+          <button class="memory-thumb" type="button" aria-pressed="false" data-alt="A smiling pair poses beneath a bright blue sky" data-title="Blue skies and you" data-story="I love how happy we look here. It’s the kind of photo that makes me smile before I’ve even opened it." style="--photo-focus: 58% 49%">
+            <img src="assets/photos/memory-08.webp" width="1500" height="1125" alt="" loading="lazy" decoding="async">
+            <span>Sunlit smiles</span>
+          </button>
+          <button class="memory-thumb" type="button" aria-pressed="false" data-alt="A couple stands close on a lit street with yellow flowers in the foreground" data-title="A night for flowers" data-story="I love the yellow flowers at the edge of the frame and the way we’re tucked in close." style="--photo-focus: 51% 43%">
+            <img src="assets/photos/memory-09.webp" width="1125" height="1500" alt="" loading="lazy" decoding="async">
+            <span>Yellow blooms</span>
+          </button>
+          <button class="memory-thumb" type="button" aria-pressed="false" data-alt="A sunset over the water seen from where someone is resting by the shore" data-title="The last of the light" data-story="A little piece of that evening to look back on, right where the water caught the last of the sun." style="--photo-focus: 52% 45%">
+            <img src="assets/photos/memory-10.webp" width="1500" height="1125" alt="" loading="lazy" decoding="async">
+            <span>Golden hour</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="collage" class="collage wrap" aria-labelledby="collage-title">
+        <div class="collage-board">
+          <div class="collage-heading">
+            <p class="eyebrow"><span aria-hidden="true">✿</span> Our photo collage</p>
+            <h2 id="collage-title">Us, <em>in pictures.</em></h2>
+          </div>
+          <div class="collage-grid">
+            <button class="collage-tile collage-a" type="button" data-collage-memory="0" aria-haspopup="dialog" aria-label="Open photo: Eyes on you" style="--photo-focus: 47% 45%">
+              <img src="assets/photos/memory-01.webp" width="1500" height="674" alt="Two people smile at each other in front of bright green leaves" loading="lazy" decoding="async">
+            </button>
+            <button class="collage-tile collage-b" type="button" data-collage-memory="1" aria-haspopup="dialog" aria-label="Open photo: By your side" style="--photo-focus: 52% 32%">
+              <img src="assets/photos/memory-02.webp" width="1125" height="1500" alt="A dressed-up couple poses in front of a carved stone building" loading="lazy" decoding="async">
+            </button>
+            <button class="collage-tile collage-c" type="button" data-collage-memory="9" aria-haspopup="dialog" aria-label="Open photo: Golden hour" style="--photo-focus: 52% 45%">
+              <img src="assets/photos/memory-10.webp" width="1500" height="1125" alt="A sunset over the water seen from where someone is resting by the shore" loading="lazy" decoding="async">
+            </button>
+            <button class="collage-tile collage-d" type="button" data-collage-memory="7" aria-haspopup="dialog" aria-label="Open photo: Sunlit smiles" style="--photo-focus: 58% 49%">
+              <img src="assets/photos/memory-08.webp" width="1500" height="1125" alt="A smiling pair poses beneath a bright blue sky" loading="lazy" decoding="async">
+            </button>
+            <button class="collage-tile collage-e" type="button" data-collage-memory="5" aria-haspopup="dialog" aria-label="Open photo: All smiles" style="--photo-focus: 50% 46%">
+              <img src="assets/photos/memory-06.webp" width="1500" height="674" alt="Two people smile in bright orange life jackets" loading="lazy" decoding="async">
+            </button>
+            <button class="collage-tile collage-f" type="button" data-collage-memory="2" aria-haspopup="dialog" aria-label="Open photo: Mountain air" style="--photo-focus: 50% 61%">
+              <img src="assets/photos/memory-03.webp" width="1125" height="1500" alt="A smiling pair poses with green mountain slopes in the background" loading="lazy" decoding="async">
+            </button>
+            <button class="collage-tile collage-h" type="button" data-collage-memory="3" aria-haspopup="dialog" aria-label="Open photo: Us, reflected" style="--photo-focus: 53% 27%">
+              <img src="assets/photos/memory-04.webp" width="1125" height="1500" alt="A couple in dark clothes takes a mirror selfie" loading="lazy" decoding="async">
+            </button>
+            <button class="collage-tile collage-i" type="button" data-collage-memory="6" aria-haspopup="dialog" aria-label="Open photo: Close to you" style="--photo-focus: 42% 42%">
+              <img src="assets/photos/memory-07.webp" width="1500" height="672" alt="A couple leans close together under warm outdoor lights" loading="lazy" decoding="async">
+            </button>
+            <button class="collage-tile collage-g" type="button" data-collage-memory="4" aria-haspopup="dialog" aria-label="Open photo: For you" style="--photo-focus: 51% 34%">
+              <img src="assets/photos/memory-05.webp" width="844" height="1500" alt="Two people smile together with a sunflower bouquet" loading="lazy" decoding="async">
+            </button>
+            <button class="collage-tile collage-j" type="button" data-collage-memory="8" aria-haspopup="dialog" aria-label="Open photo: Yellow blooms" style="--photo-focus: 51% 43%">
+              <img src="assets/photos/memory-09.webp" width="1125" height="1500" alt="A couple stands close on a lit street with yellow flowers in the foreground" loading="lazy" decoding="async">
+            </button>
+          </div>
+        </div>
+        <div class="collage-actions">
+          <a class="button collage-flower-link" href="our-photo-flower.html" data-soundtrack-link>Open 3D flower <span aria-hidden="true">↗</span></a>
+          <a class="button button-blush" href="anniversary-photo-collage.png" download="anniversary-photo-collage.png">Save collage <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+
+      <section id="notes" class="petal-section" aria-labelledby="notes-title">
+        <div class="petal-layout wrap">
+          <div class="petal-picker" role="group" aria-label="Choose a petal to open a love note">
+            <div class="flower-orbit orbit-outer" aria-hidden="true"></div>
+            <div class="flower-orbit orbit-inner" aria-hidden="true"></div>
+            <button class="petal-button" type="button" style="--angle: 0deg" aria-label="Open petal one" aria-pressed="false" data-title="Your almost-laugh" data-note="The one you try to hide when I’ve said something ridiculous. Seeing it is usually enough to make me say something even worse."><span>1</span></button>
+            <button class="petal-button" type="button" style="--angle: 60deg" aria-label="Open petal two" aria-pressed="false" data-title="The way you reach for me" data-note="Crossing the street, waiting in line, half asleep on the couch. Your hand finds mine before either of us has to say anything."><span>2</span></button>
+            <button class="petal-button" type="button" style="--angle: 120deg" aria-label="Open petal three" aria-pressed="false" data-title="How you listen" data-note="I can take the long way through a story, forget what I was saying, and start again. You still ask what happened next."><span>3</span></button>
+            <button class="petal-button" type="button" style="--angle: 180deg" aria-label="Open petal four" aria-pressed="false" data-title="The quiet with you" data-note="We can both be reading, or waiting for the kettle, and it still feels like time we spent together."><span>4</span></button>
+            <button class="petal-button" type="button" style="--angle: 240deg" aria-label="Open petal five" aria-pressed="false" data-title="The way you notice" data-note="You remember the smallest things I tell you. Finding my favorite snack waiting for me after a long day says more than you know."><span>5</span></button>
+            <button class="petal-button" type="button" style="--angle: 300deg" aria-label="Open petal six" aria-pressed="false" data-title="How ordinary days turn out" data-note="We can start with a grocery list and come home with flowers, too much dessert, and something we’ll still be laughing about next week."><span>6</span></button>
+            <span class="flower-heart" aria-hidden="true">✺</span>
+          </div>
+          <div class="petal-copy">
+            <p class="eyebrow"><span aria-hidden="true">✿</span> Six little love notes</p>
+            <h2 id="notes-title">Pick a <em>petal.</em></h2>
+            <div class="petal-note" aria-live="polite">
+              <p id="petal-discovery" class="eyebrow">0 of 6 opened</p>
+              <h3 id="petal-title">I tucked a note in each one.</h3>
+              <p id="petal-message">Choose any petal to find something I love about you.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="letter" class="letter-section" aria-labelledby="letter-title">
+        <div class="letter-layout wrap">
+          <div class="letter-copy">
+            <p class="eyebrow"><span aria-hidden="true">✧</span> Sealed with love</p>
+            <h2 id="letter-title">Words I wanted <em>you to keep.</em></h2>
+            <p>There are some things I still like putting in a letter.</p>
+          </div>
+          <details id="envelope" class="envelope">
+            <summary>
+              <span class="envelope-art" aria-hidden="true">
+                <span class="envelope-paper"></span>
+                <span class="envelope-fold"></span>
+                <span class="envelope-flap"></span>
+                <span class="wax-seal">♥</span>
+              </span>
+              <span class="envelope-action"><span id="envelope-label">Break the seal</span> <span aria-hidden="true">↓</span></span>
+            </summary>
+            <div class="letter-body">
+              <p class="letter-salutation">My love,</p>
+              <p>When I think about our time together, I come back to the small things. The smile you try to hide when I make a terrible joke. The way you reach for my hand without thinking. How a few minutes talking to you can make the whole day feel easier.</p>
+              <p>Thank you for being patient with me, for making me laugh when I’m taking myself too seriously, and for letting me be there for you, too. I’m looking forward to more slow mornings, more missed turns, and more nights when we stay up talking even though we said we’d go to bed early.</p>
+              <p>Happy anniversary, my love. I’m so happy I get to do life with you.</p>
+              <p class="letter-signature">Yours, always.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="song" class="song-section wrap" aria-labelledby="song-title">
+        <div class="song-copy">
+          <p class="eyebrow"><span aria-hidden="true">♫</span> Our song</p>
+          <h2 id="song-title">Something soft <em>for us.</em></h2>
+          <p>Let it play while we remember the days that brought us here.</p>
+        </div>
+        <div class="player">
+          <div class="record-sleeve" aria-hidden="true">
+            <div class="record">
+              <img src="assets/keepsake.webp" alt="" width="720" height="540" loading="lazy">
+            </div>
+          </div>
+          <div class="track">
+            <div class="track-header">
+              <div>
+                <h3>I Think They Call This Love (Cover)</h3>
+              </div>
+              <button class="track-play" type="button" aria-label="Play our song" data-audio-toggle><span aria-hidden="true"></span></button>
+            </div>
+            <input class="track-progress" id="track-progress" type="range" min="0" max="1" step="0.1" value="0" aria-label="Song progress" disabled>
+            <div class="track-times"><span id="elapsed">0:00</span><span id="duration">–:––</span></div>
+          </div>
+          <audio id="anniversary-audio" src="assets/i-think-they-call-this-love-cover.mp3" preload="auto" loop data-sync-intro></audio>
+          <p id="audio-status" class="audio-status" role="status" hidden></p>
+        </div>
+      </section>
+
+      <section class="finale" aria-labelledby="finale-title">
+        <div class="finale-layout wrap">
+          <div class="finale-copy">
+            <p class="eyebrow"><span aria-hidden="true">✿</span> Happy anniversary, my love</p>
+            <h2 id="finale-title">I’d choose you <em>all over again.</em></h2>
+            <button id="surprise-button" class="button button-blush finale-button" type="button" aria-controls="surprise-message" aria-expanded="false">One last surprise <span aria-hidden="true">✧</span></button>
+            <p id="surprise-message" class="surprise-message" role="status" hidden>
+              <span class="surprise-heart" aria-hidden="true">♡</span>
+              <span>Here’s to making more memories we’ll wish we could live twice.</span>
+            </p>
+          </div>
+          <figure class="finale-photo">
+            <img src="assets/photos/memory-02.webp" width="1125" height="1500" alt="A dressed-up couple poses in front of a carved stone building" loading="lazy" decoding="async">
+            <span class="finale-star finale-star-top" aria-hidden="true">✧</span>
+            <span class="finale-star finale-star-bottom" aria-hidden="true">✦</span>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <a class="brand" href="#top"><span class="brand-flower" aria-hidden="true">✿</span> For You, Always.</a>
+      <a href="#top">Back to the lily <span aria-hidden="true">↑</span></a>
+    </footer>
+
+    <div class="petal-shower" aria-hidden="true"></div>
+
+    <dialog class="memory-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-inner">
+        <button class="dialog-close icon-button" type="button" aria-label="Close memory" autofocus>×</button>
+        <div class="dialog-frame">
+          <img class="dialog-photo" src="assets/photos/memory-01.webp" width="1500" height="674" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="dialog-copy">
+          <h2 id="dialog-title"></h2>
+          <p class="dialog-story"></p>
+          <div class="dialog-controls">
+            <button class="dialog-prev icon-button" type="button" aria-label="Previous photo">←</button>
+            <span class="dialog-index" aria-live="polite"></span>
+            <button class="dialog-next icon-button" type="button" aria-label="Next photo">→</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </div>
+</body>
+</html>
